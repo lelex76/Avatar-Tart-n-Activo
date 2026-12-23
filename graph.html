@@ -1,0 +1,384 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 100vh;
+                 background-color: rgba(0,0,0,0);
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    
+<style>
+body, html { margin: 0; padding: 0; overflow: hidden; background-color: #0e0d0c; }
+#mynetwork {
+    background-image: linear-gradient(rgba(12,12,16,0.35), rgba(12,12,16,0.35)), url("http://localhost:8765/ok.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#nowplaying {
+    position: fixed; bottom: 18px; left: 18px;
+    background: rgba(10,10,14,0.82); color: #fbbf24;
+    font-family: monospace; font-size: 18px;
+    padding: 10px 16px; border: 2px solid #f97316;
+    border-radius: 10px; letter-spacing: 1px; z-index: 9999; pointer-events: none;
+}
+</style>
+<div id="nowplaying">TARTÁN ACTIVO · ECOCIDIO ES DELITO</div>
+</head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 0, "image": "http://localhost:8765/manos.png", "label": "01", "shape": "circularImage", "size": 38, "title": "01.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 1, "image": "http://localhost:8765/manos.png", "label": "02", "shape": "circularImage", "size": 38, "title": "02.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 2, "image": "http://localhost:8765/manos.png", "label": "03", "shape": "circularImage", "size": 38, "title": "03.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 3, "image": "http://localhost:8765/manos.png", "label": "04", "shape": "circularImage", "size": 38, "title": "04.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 4, "image": "http://localhost:8765/manos.png", "label": "05", "shape": "circularImage", "size": 38, "title": "05.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 5, "image": "http://localhost:8765/manos.png", "label": "06", "shape": "circularImage", "size": 38, "title": "06.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 6, "image": "http://localhost:8765/manos.png", "label": "07", "shape": "circularImage", "size": 38, "title": "07.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 7, "image": "http://localhost:8765/manos.png", "label": "08", "shape": "circularImage", "size": 38, "title": "08.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 8, "image": "http://localhost:8765/manos.png", "label": "09", "shape": "circularImage", "size": 38, "title": "09.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 9, "image": "http://localhost:8765/manos.png", "label": "10", "shape": "circularImage", "size": 38, "title": "10.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 10, "image": "http://localhost:8765/manos.png", "label": "11", "shape": "circularImage", "size": 38, "title": "11.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 11, "image": "http://localhost:8765/manos.png", "label": "12", "shape": "circularImage", "size": 38, "title": "12.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 12, "image": "http://localhost:8765/manos.png", "label": "13", "shape": "circularImage", "size": 38, "title": "13.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 13, "image": "http://localhost:8765/manos.png", "label": "14", "shape": "circularImage", "size": 38, "title": "14.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 14, "image": "http://localhost:8765/manos.png", "label": "15", "shape": "circularImage", "size": 38, "title": "15.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 15, "image": "http://localhost:8765/manos.png", "label": "16", "shape": "circularImage", "size": 38, "title": "16.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 16, "image": "http://localhost:8765/manos.png", "label": "17", "shape": "circularImage", "size": 38, "title": "17.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 17, "image": "http://localhost:8765/manos.png", "label": "18", "shape": "circularImage", "size": 38, "title": "18.mp3"}]);
+                  edges = new vis.DataSet([{"color": "#ef4444", "from": 0, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 0, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 0, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 11, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 9, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 10, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 3, "to": 4, "width": 0.7}, {"color": "#ffffff", "from": 3, "to": 5, "width": 0.7}, {"color": "#ef4444", "from": 3, "to": 15, "width": 0.7}, {"color": "#ffffff", "from": 4, "to": 5, "width": 0.7}, {"color": "#ffffff", "from": 4, "to": 8, "width": 0.7}, {"color": "#ef4444", "from": 4, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 5, "to": 8, "width": 0.7}, {"color": "#ffffff", "from": 5, "to": 15, "width": 0.7}, {"color": "#3b82f6", "from": 6, "to": 2, "width": 0.7}, {"color": "#3b82f6", "from": 6, "to": 9, "width": 0.7}, {"color": "#ffffff", "from": 6, "to": 10, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 4, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 9, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 8, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 9, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 9, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 10, "to": 9, "width": 0.7}, {"color": "#ef4444", "from": 11, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 11, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 12, "to": 5, "width": 0.7}, {"color": "#3b82f6", "from": 12, "to": 13, "width": 0.7}, {"color": "#3b82f6", "from": 12, "to": 16, "width": 0.7}, {"color": "#3b82f6", "from": 13, "to": 5, "width": 0.7}, {"color": "#ef4444", "from": 13, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 13, "to": 16, "width": 0.7}, {"color": "#ef4444", "from": 14, "to": 5, "width": 0.7}, {"color": "#ffffff", "from": 14, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 14, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 16, "to": 5, "width": 0.7}, {"color": "#3b82f6", "from": 16, "to": 15, "width": 0.7}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": false}, "nodes": {"font": {"size": 14, "color": "#ffffff", "strokeWidth": 2, "strokeColor": "#000000"}, "shape": "dot"}, "edges": {"smooth": false}, "interaction": {"dragNodes": true, "dragView": true, "zoomView": true, "hover": true}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+
+<script>
+window.addEventListener("load", function() {
+    if (typeof network === "undefined") return;
+
+    setTimeout(function() {
+        // Capa invisible para slide fácil + mantener colores de grupo
+        var edgesData = network.body.data.edges;
+        var originales = edgesData.get();
+        var nuevos = [];
+
+        originales.forEach(function(e) {
+            var c = (e.color && e.color.color) ? e.color.color : "#ffffff";
+            // capa invisible ancha
+            nuevos.push({
+                id: e.id + "_hit",
+                from: e.from, to: e.to,
+                color: { color: "#000000", opacity: 0.001 },
+                width: 14, smooth: false
+            });
+            // hilo visible fino
+            nuevos.push({
+                id: e.id + "_v",
+                from: e.from, to: e.to,
+                color: { color: c, opacity: 0.95 },
+                width: 0.7, smooth: false
+            });
+        });
+
+        edgesData.clear();
+        edgesData.add(nuevos);
+
+        window._currentAudio = null;
+        var ultimo = 0;
+
+        function reproducir(idx) {
+            if (window._currentAudio) window._currentAudio.pause();
+            window._currentAudio = new Audio("http://localhost:8765/audio/" + idx);
+            window._currentAudio.volume = 0.0;
+        currentAudio.play().then(function(){
+            var t0 = performance.now();
+            var dur = 180;
+            function fade(now){
+                var p = Math.min((now - t0)/dur, 1);
+                currentAudio.volume = 0.72 * p;
+                if (p < 1) requestAnimationFrame(fade);
+            }
+            requestAnimationFrame(fade);
+        }).catch(function(e){ console.error("play error:", e); });
+            var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+            var np = document.getElementById("nowplaying");
+            if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
+        }
+
+        network.on("click", function(params) {
+            if (params.nodes.length > 0) if (window.__crossfadeTo) window.__crossfadeTo(params.nodes[0]); else reproducir(params.nodes[0]);
+            else if (params.edges.length > 0) {
+                var ed = network.body.data.edges.get(params.edges[0]);
+                if (ed) if (window.__crossfadeTo) window.__crossfadeTo(ed.to); else reproducir(ed.to);
+            }
+        });
+
+        network.on("hoverEdge", function(params) {
+            var now = Date.now();
+            if (now - ultimo < 250) return;
+            ultimo = now;
+            var ed = network.body.data.edges.get(params.edge);
+            if (ed) if (window.__crossfadeTo) window.__crossfadeTo(ed.to); else reproducir(ed.to);
+        });
+    }, 400);
+});
+</script>
+
+<script>
+(function(){
+    var audioA = null, audioB = null, usandoA = true;
+    var fadeDuration = 2500;
+
+    window.__crossfadeTo = function(idx) {
+        var nuevo = new Audio("http://localhost:8765/audio/" + idx);
+        nuevo.volume = 0;
+        nuevo.play().catch(function(e){ console.error("play error:", e); });
+
+        var anterior = usandoA ? audioA : audioB;
+        if (usandoA) { audioB = nuevo; } else { audioA = nuevo; }
+        usandoA = !usandoA;
+
+        var start = performance.now();
+        function step(now) {
+            var t = Math.min((now - start) / fadeDuration, 1);
+            nuevo.volume = t;
+            if (anterior) anterior.volume = 1 - t;
+            if (t < 1) requestAnimationFrame(step);
+            else if (anterior) { anterior.pause(); anterior.currentTime = 0; }
+        }
+        requestAnimationFrame(step);
+
+        var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+        var np = document.getElementById("nowplaying");
+        if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
+    };
+})();
+</script>
+
+
+
+<style>
+#recbtn {
+    position: fixed; top: 18px; right: 18px; z-index: 99999;
+    background: #dc2626; color: #fff; border: 2px solid #fff;
+    font-family: monospace; font-size: 15px; font-weight: bold;
+    padding: 10px 16px; border-radius: 8px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
+    letter-spacing: 1px;
+}
+#recbtn.rec { background: #16a34a; }
+#rechint {
+    position: fixed; top: 62px; right: 18px; z-index: 99999;
+    color: #fbbf24; font-family: monospace; font-size: 12px;
+    background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 6px;
+    pointer-events: none;
+}
+</style>
+<button id="recbtn">● GRABAR VIDEO</button>
+<div id="rechint">Elige "Esta pestaña" + activar audio</div>
+<script>
+let rec = null, chunks = [];
+document.getElementById("recbtn").addEventListener("click", async function() {
+    const btn = this;
+    if (rec && rec.state === "recording") {
+        rec.stop();
+        return;
+    }
+    try {
+        // Captura la pestaña actual CON audio de pestaña
+        const stream = await navigator.mediaDevices.getDisplayMedia({
+            video: { frameRate: 30 },
+            audio: true,
+            preferCurrentTab: true,
+            systemAudio: "include"
+        });
+
+        // Verificar si hay pista de audio
+        const hasAudio = stream.getAudioTracks().length > 0;
+        if (!hasAudio) {
+            alert("No se activó el audio de la pestaña. Vuelve a intentar y marca 'Compartir audio de la pestaña'.");
+            stream.getTracks().forEach(t => t.stop());
+            return;
+        }
+
+        chunks = [];
+        rec = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9,opus" });
+
+        rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        rec.onstop = () => {
+            const blob = new Blob(chunks, { type: "video/webm" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = "tartan_activo_remix.webm";
+            a.click();
+            stream.getTracks().forEach(t => t.stop());
+            btn.innerText = "● GRABAR VIDEO";
+            btn.classList.remove("rec");
+            document.getElementById("rechint").style.display = "block";
+        };
+
+        rec.start(1000);
+        btn.innerText = "■ DETENER";
+        btn.classList.add("rec");
+        document.getElementById("rechint").style.display = "none";
+    } catch (err) {
+        alert("Error al grabar: " + err.message);
+    }
+});
+</script>
+
+<!-- AUDIO_START -->
+<script>
+window.addEventListener("load", function() {
+    if (typeof network === "undefined") return;
+
+    var currentAudio = null;
+    var currentIdx = null;
+
+    function playNode(idx) {
+        if (idx === currentIdx && currentAudio && !currentAudio.paused) {
+            return; // ya está sonando ese mismo
+        }
+        // Detener inmediatamente el anterior
+        if (currentAudio) {
+            try {
+                currentAudio.pause();
+                currentAudio.currentTime = 0;
+            } catch(e){}
+            currentAudio = null;
+        }
+
+        currentIdx = idx;
+        var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+        var np = document.getElementById("nowplaying");
+        if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
+
+        currentAudio = new Audio("http://localhost:8765/audio/" + idx);
+        currentAudio.volume = 0.72;
+        currentAudio.volume = 0.0;
+        currentAudio.play().then(function(){
+            var t0 = performance.now();
+            var dur = 180;
+            function fade(now){
+                var p = Math.min((now - t0)/dur, 1);
+                currentAudio.volume = 0.72 * p;
+                if (p < 1) requestAnimationFrame(fade);
+            }
+            requestAnimationFrame(fade);
+        }).catch(function(e){
+            console.error("play error:", e);
+        });
+    }
+
+    // Clic en nodo: instantáneo
+    network.on("click", function(params) {
+        if (params.nodes.length > 0) {
+            playNode(params.nodes[0]);
+        }
+    });
+
+    // Clic en arista: instantáneo
+    network.on("selectEdge", function(params) {
+        if (params.edges.length > 0) {
+            var ed = network.body.data.edges.get(params.edges[0]);
+            if (ed) playNode(ed.to);
+        }
+    });
+
+    // Desactivar hoverEdge para que no se dispare solo al mover el mouse
+    network.on("hoverEdge", function() {});
+});
+</script>
+<!-- AUDIO_END -->
+</html>
