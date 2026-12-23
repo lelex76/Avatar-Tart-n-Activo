@@ -5,3 +5,5 @@ audios/*.mp3
 __pycache__/
 *.pyc
 server.log
+features.npz
+lib/

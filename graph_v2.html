@@ -1,0 +1,382 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 100vh;
+                 background-color: rgba(0,0,0,0);
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    
+<style>
+body, html { margin: 0; padding: 0; overflow: hidden; background-color: #0e0d0c; }
+#mynetwork {
+    background-image: linear-gradient(rgba(12,12,16,0.35), rgba(12,12,16,0.35)), url("http://localhost:8766/ok.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+#hud {
+    position: fixed; top: 14px; left: 14px; z-index: 9999;
+    background: rgba(10,10,14,0.82); color: #fbbf24;
+    font-family: monospace; font-size: 14px; padding: 8px 12px;
+    border: 2px solid #f97316; border-radius: 8px;
+}
+#hud input, #hud select, #hud button {
+    font-family: monospace; font-size: 13px; margin-left: 6px;
+    background: #1a1a2e; color: #fff; border: 1px solid #555;
+    border-radius: 4px; padding: 3px 6px; cursor: pointer;
+}
+#nowplaying {
+    position: fixed; bottom: 18px; left: 18px;
+    background: rgba(10,10,14,0.82); color: #fbbf24;
+    font-family: monospace; font-size: 18px;
+    padding: 10px 16px; border: 2px solid #f97316;
+    border-radius: 10px; letter-spacing: 1px; z-index: 9999; pointer-events: none;
+}
+#recbtn {
+    position: fixed; top: 14px; right: 14px; z-index: 9999;
+    background: #dc2626; color: #fff; border: 2px solid #fff;
+    font-family: monospace; font-size: 14px; font-weight: bold;
+    padding: 8px 14px; border-radius: 8px; cursor: pointer;
+}
+#recbtn.rec { background: #16a34a; }
+
+#criatura_overlay {
+    position: fixed; inset: 0; z-index: 9997; pointer-events: none;
+}
+#criatura_overlay svg { width: 100%; height: 100%; }
+#criatura_pct {
+    position: fixed; right: 18px; bottom: 18px; z-index: 9999;
+    color: #fbbf24; font-family: monospace; font-size: 14px;
+    background: rgba(10,10,14,0.82); padding: 6px 10px;
+    border: 1px solid #f97316; border-radius: 6px;
+}
+body.present #hud, body.present #recbtn, body.present #criatura_pct { display: none; }
+</style>
+<div id="hud">
+  Buscar: <input id="search" placeholder="ej. 07">
+  Constelación: <select id="clusterFilter"><option value="-1">Todas</option></select>
+  <button id="limpiar">LIMPIAR MEZCLA</button>
+</div>
+<div id="nowplaying">TARTÁN ACTIVO · ECOCIDIO ES DELITO</div>
+<div id="criatura_overlay"><svg id="criatura_svg"></svg></div>
+<div id="criatura_pct"><div id="consigna">ECOLOGÍA, EQUIDAD Y JUSTICIA PARA EL PUEBLO DE CHILE</div><div id="crece">Criatura de complejidad creciente: 0%</div></div>
+<button id="recbtn">● GRABAR</button>
+
+<style>
+#criatura_pct {
+    text-align: right;
+    line-height: 1.35;
+}
+#consigna {
+    color: #fbbf24;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+#crece {
+    color: #e5e7eb;
+    font-size: 12px;
+    opacity: 0.9;
+}
+</style>
+</head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 0, "image": "http://localhost:8766/manos.png", "label": "01", "shape": "circularImage", "size": 16, "title": "01.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 1, "image": "http://localhost:8766/manos.png", "label": "02", "shape": "circularImage", "size": 16, "title": "02.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 2, "image": "http://localhost:8766/manos.png", "label": "03", "shape": "circularImage", "size": 16, "title": "03.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 3, "image": "http://localhost:8766/manos.png", "label": "04", "shape": "circularImage", "size": 16, "title": "04.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 4, "image": "http://localhost:8766/manos.png", "label": "05", "shape": "circularImage", "size": 16, "title": "05.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 5, "image": "http://localhost:8766/manos.png", "label": "06", "shape": "circularImage", "size": 16, "title": "06.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 6, "image": "http://localhost:8766/manos.png", "label": "07", "shape": "circularImage", "size": 16, "title": "07.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 7, "image": "http://localhost:8766/manos.png", "label": "08", "shape": "circularImage", "size": 16, "title": "08.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 8, "image": "http://localhost:8766/manos.png", "label": "09", "shape": "circularImage", "size": 16, "title": "09.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 9, "image": "http://localhost:8766/manos.png", "label": "10", "shape": "circularImage", "size": 16, "title": "10.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 10, "image": "http://localhost:8766/manos.png", "label": "11", "shape": "circularImage", "size": 16, "title": "11.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 11, "image": "http://localhost:8766/manos.png", "label": "12", "shape": "circularImage", "size": 16, "title": "12.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 12, "image": "http://localhost:8766/manos.png", "label": "13", "shape": "circularImage", "size": 16, "title": "13.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 13, "image": "http://localhost:8766/manos.png", "label": "14", "shape": "circularImage", "size": 16, "title": "14.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 14, "image": "http://localhost:8766/manos.png", "label": "15", "shape": "circularImage", "size": 16, "title": "15.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 15, "image": "http://localhost:8766/manos.png", "label": "16", "shape": "circularImage", "size": 16, "title": "16.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 16, "image": "http://localhost:8766/manos.png", "label": "17", "shape": "circularImage", "size": 16, "title": "17.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 17, "image": "http://localhost:8766/manos.png", "label": "18", "shape": "circularImage", "size": 16, "title": "18.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 18, "image": "http://localhost:8766/manos.png", "label": "19", "shape": "circularImage", "size": 16, "title": "19.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 19, "image": "http://localhost:8766/manos.png", "label": "20", "shape": "circularImage", "size": 16, "title": "20.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 20, "image": "http://localhost:8766/manos.png", "label": "21", "shape": "circularImage", "size": 16, "title": "21.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 21, "image": "http://localhost:8766/manos.png", "label": "22", "shape": "circularImage", "size": 16, "title": "22.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 22, "image": "http://localhost:8766/manos.png", "label": "23", "shape": "circularImage", "size": 16, "title": "23.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 23, "image": "http://localhost:8766/manos.png", "label": "24", "shape": "circularImage", "size": 16, "title": "24.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 24, "image": "http://localhost:8766/manos.png", "label": "25", "shape": "circularImage", "size": 16, "title": "25.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 25, "image": "http://localhost:8766/manos.png", "label": "26", "shape": "circularImage", "size": 16, "title": "26.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 26, "image": "http://localhost:8766/manos.png", "label": "27", "shape": "circularImage", "size": 16, "title": "27.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 27, "image": "http://localhost:8766/manos.png", "label": "28", "shape": "circularImage", "size": 16, "title": "28.mp3"}, {"borderWidth": 2, "color": {"background": "#1a1a2e", "border": "#3b82f6"}, "font": {"color": "white"}, "id": 28, "image": "http://localhost:8766/manos.png", "label": "29", "shape": "circularImage", "size": 16, "title": "29.mp3"}]);
+                  edges = new vis.DataSet([{"color": "#3b82f6", "from": 0, "to": 2, "width": 0.6}, {"color": "#3b82f6", "from": 0, "to": 9, "width": 0.6}, {"color": "#3b82f6", "from": 0, "to": 17, "width": 0.6}, {"color": "#3b82f6", "from": 1, "to": 2, "width": 0.6}, {"color": "#3b82f6", "from": 1, "to": 17, "width": 0.6}, {"color": "#3b82f6", "from": 1, "to": 23, "width": 0.6}, {"color": "#3b82f6", "from": 1, "to": 25, "width": 0.6}, {"color": "#3b82f6", "from": 2, "to": 5, "width": 0.6}, {"color": "#3b82f6", "from": 2, "to": 11, "width": 0.6}, {"color": "#3b82f6", "from": 2, "to": 17, "width": 0.6}, {"color": "#ffffff", "from": 3, "to": 4, "width": 0.6}, {"color": "#ef4444", "from": 3, "to": 5, "width": 0.6}, {"color": "#ef4444", "from": 3, "to": 8, "width": 0.6}, {"color": "#ef4444", "from": 3, "to": 17, "width": 0.6}, {"color": "#ffffff", "from": 4, "to": 5, "width": 0.6}, {"color": "#ffffff", "from": 4, "to": 7, "width": 0.6}, {"color": "#ffffff", "from": 4, "to": 8, "width": 0.6}, {"color": "#ffffff", "from": 5, "to": 7, "width": 0.6}, {"color": "#ffffff", "from": 5, "to": 8, "width": 0.6}, {"color": "#ffffff", "from": 5, "to": 17, "width": 0.6}, {"color": "#ef4444", "from": 6, "to": 5, "width": 0.6}, {"color": "#3b82f6", "from": 6, "to": 7, "width": 0.6}, {"color": "#3b82f6", "from": 6, "to": 8, "width": 0.6}, {"color": "#3b82f6", "from": 6, "to": 10, "width": 0.6}, {"color": "#ffffff", "from": 7, "to": 8, "width": 0.6}, {"color": "#ef4444", "from": 7, "to": 17, "width": 0.6}, {"color": "#ef4444", "from": 8, "to": 17, "width": 0.6}, {"color": "#3b82f6", "from": 9, "to": 7, "width": 0.6}, {"color": "#3b82f6", "from": 9, "to": 10, "width": 0.6}, {"color": "#3b82f6", "from": 9, "to": 14, "width": 0.6}, {"color": "#3b82f6", "from": 9, "to": 17, "width": 0.6}, {"color": "#3b82f6", "from": 10, "to": 3, "width": 0.6}, {"color": "#3b82f6", "from": 10, "to": 5, "width": 0.6}, {"color": "#3b82f6", "from": 11, "to": 9, "width": 0.6}, {"color": "#3b82f6", "from": 11, "to": 17, "width": 0.6}, {"color": "#3b82f6", "from": 12, "to": 19, "width": 0.6}, {"color": "#3b82f6", "from": 12, "to": 20, "width": 0.6}, {"color": "#3b82f6", "from": 12, "to": 21, "width": 0.6}, {"color": "#3b82f6", "from": 12, "to": 22, "width": 0.6}, {"color": "#ef4444", "from": 13, "to": 14, "width": 0.6}, {"color": "#ffffff", "from": 13, "to": 15, "width": 0.6}, {"color": "#ef4444", "from": 13, "to": 16, "width": 0.6}, {"color": "#3b82f6", "from": 13, "to": 17, "width": 0.6}, {"color": "#ffffff", "from": 14, "to": 15, "width": 0.6}, {"color": "#ef4444", "from": 14, "to": 16, "width": 0.6}, {"color": "#ef4444", "from": 14, "to": 17, "width": 0.6}, {"color": "#ffffff", "from": 15, "to": 16, "width": 0.6}, {"color": "#3b82f6", "from": 15, "to": 17, "width": 0.6}, {"color": "#ef4444", "from": 16, "to": 28, "width": 0.6}, {"color": "#ef4444", "from": 17, "to": 4, "width": 0.6}, {"color": "#ef4444", "from": 18, "to": 19, "width": 0.6}, {"color": "#ef4444", "from": 18, "to": 20, "width": 0.6}, {"color": "#3b82f6", "from": 18, "to": 21, "width": 0.6}, {"color": "#3b82f6", "from": 18, "to": 22, "width": 0.6}, {"color": "#ef4444", "from": 19, "to": 20, "width": 0.6}, {"color": "#ffffff", "from": 19, "to": 21, "width": 0.6}, {"color": "#ef4444", "from": 19, "to": 22, "width": 0.6}, {"color": "#ffffff", "from": 20, "to": 21, "width": 0.6}, {"color": "#ef4444", "from": 20, "to": 22, "width": 0.6}, {"color": "#ffffff", "from": 21, "to": 22, "width": 0.6}, {"color": "#ffffff", "from": 23, "to": 24, "width": 0.6}, {"color": "#ffffff", "from": 23, "to": 25, "width": 0.6}, {"color": "#ef4444", "from": 23, "to": 26, "width": 0.6}, {"color": "#ef4444", "from": 23, "to": 28, "width": 0.6}, {"color": "#ffffff", "from": 24, "to": 25, "width": 0.6}, {"color": "#ef4444", "from": 24, "to": 26, "width": 0.6}, {"color": "#ef4444", "from": 24, "to": 28, "width": 0.6}, {"color": "#ffffff", "from": 25, "to": 26, "width": 0.6}, {"color": "#ef4444", "from": 25, "to": 28, "width": 0.6}, {"color": "#ef4444", "from": 26, "to": 28, "width": 0.6}, {"color": "#3b82f6", "from": 27, "to": 23, "width": 0.6}, {"color": "#3b82f6", "from": 27, "to": 25, "width": 0.6}, {"color": "#3b82f6", "from": 27, "to": 26, "width": 0.6}, {"color": "#ffffff", "from": 27, "to": 28, "width": 0.6}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"enabled": true, "barnesHut": {"gravitationalConstant": -1800, "springLength": 130}, "stabilization": {"iterations": 60}}, "nodes": {"font": {"size": 13}, "shape": "dot"}, "edges": {"smooth": false}, "interaction": {"dragNodes": true, "dragView": true, "zoomView": true, "hover": true}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+
+<script>
+window.addEventListener("load", function() {
+    if (typeof network === "undefined") return;
+
+    var voces = [];          // audios sonando (hasta 3)
+    var maxVoces = 3;
+    var currentIdx = null;
+    var partes = [];
+    var visitados = new Set();
+
+    var sel = document.getElementById("clusterFilter");
+    var seen = {};
+    network.body.data.nodes.get().forEach(function(n) {
+        var col = n.color && n.color.border ? n.color.border : "#fff";
+        if (!seen[col]) {
+            seen[col] = true;
+            var opt = document.createElement("option");
+            opt.value = col; opt.text = col;
+            sel.appendChild(opt);
+        }
+    });
+
+    function activarParte(idx) {
+        if (visitados.has(idx)) return;
+        visitados.add(idx);
+        dibujarTentaculo(idx);
+        var total = network.body.data.nodes.get().length;
+        var pct = Math.round(visitados.size / total * 100);
+        var cp = document.getElementById("criatura_pct");
+        if (cp) { cp.querySelector("#crece").innerText = "Criatura de complejidad creciente: " + pct + "%"; }
+    }
+
+    function nodeToScreen(id) {
+        var pos = network.getPositions([id])[id];
+        var dom = network.canvasToDOM(pos);
+        return { x: dom.x, y: dom.y };
+    }
+
+    function dibujarTentaculo(idx) {
+        var svg = document.getElementById("criatura_svg");
+        if (!svg) return;
+        var destino = nodeToScreen(idx);
+        var centroX = window.innerWidth / 2;
+        var centroY = window.innerHeight / 2;
+        var c1x = centroX + (destino.x - centroX) * 0.3 + Math.random() * 120 - 60;
+        var c1y = centroY + (destino.y - centroY) * 0.3 + Math.random() * 120 - 60;
+        var c2x = centroX + (destino.x - centroX) * 0.7 + Math.random() * 120 - 60;
+        var c2y = centroY + (destino.y - centroY) * 0.7 + Math.random() * 120 - 60;
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        var d = `M ${centroX} ${centroY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${destino.x} ${destino.y}`;
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", ["#f97316","#3b82f6","#ef4444","#22c55e","#eab308","#a855f7"][idx % 6]);
+        path.setAttribute("stroke-width", "3");
+        path.setAttribute("stroke-linecap", "round");
+        path.setAttribute("opacity", "0.75");
+        var len = path.getTotalLength ? 1000 : 1000;
+        path.style.strokeDasharray = len;
+        path.style.strokeDashoffset = len;
+        svg.appendChild(path);
+        var t0 = performance.now();
+        function anim(now) {
+            var p = Math.min((now - t0) / 800, 1);
+            path.style.strokeDashoffset = len * (1 - p);
+            if (p < 1) requestAnimationFrame(anim);
+        }
+        requestAnimationFrame(anim);
+
+        var brote = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        brote.setAttribute("cx", destino.x);
+        brote.setAttribute("cy", destino.y);
+        brote.setAttribute("r", 6);
+        brote.setAttribute("fill", "#fbbf24");
+        brote.setAttribute("opacity", "0.9");
+        svg.appendChild(brote);
+    }
+
+    function playNode(idx, mezclar) {
+        currentIdx = idx;
+        var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
+        var np = document.getElementById("nowplaying");
+        if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
+
+        var a = new Audio("http://localhost:8766/audio/" + idx);
+        a.volume = 0;
+        a.loop = false;
+        a.play().then(function(){
+            var t0 = performance.now(), dur = 250;
+            function fade(now){
+                var p = Math.min((now - t0)/dur, 1);
+                a.volume = (mezclar ? 0.45 : 0.72) * p;
+                if (p < 1) requestAnimationFrame(fade);
+            }
+            requestAnimationFrame(fade);
+        }).catch(function(e){ console.error("play error:", e); });
+
+        voces.push(a);
+        activarParte(idx);
+
+        // Si hay más de maxVoces, bajar y detener la más antigua
+        if (voces.length > maxVoces) {
+            var viejo = voces.shift();
+            try { viejo.pause(); } catch(e){}
+        }
+    }
+
+    network.on("click", function(params) {
+        if (params.nodes.length > 0) {
+            playNode(params.nodes[0], true);
+        }
+    });
+
+    network.on("selectEdge", function(params) {
+        if (params.edges.length > 0) {
+            var ed = network.body.data.edges.get(params.edges[0]);
+            if (ed) playNode(ed.to, true);
+        }
+    });
+
+    document.getElementById("search").addEventListener("input", function(e) {
+        var q = e.target.value.trim().toLowerCase();
+        if (!q) return;
+        var found = network.body.data.nodes.get().find(function(n) {
+            return String(n.label).toLowerCase().includes(q);
+        });
+        if (found) network.focus(found.id, { scale: 1.6, animation: { duration: 400 } });
+    });
+
+    sel.addEventListener("change", function(e) {
+        var c = e.target.value;
+        var updates = network.body.data.nodes.get().map(function(n) {
+            var col = n.color && n.color.border ? n.color.border : "#fff";
+            return { id: n.id, hidden: !(c === "-1" || col === c) };
+        });
+        network.body.data.nodes.update(updates);
+    });
+
+    document.getElementById("limpiar").addEventListener("click", function() {
+        voces.forEach(function(a){ try { a.pause(); } catch(e){} });
+        voces = [];
+        currentIdx = null;
+        document.getElementById("nowplaying").innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO";
+    });
+
+    var rec = null, chunks = [];
+    document.getElementById("recbtn").addEventListener("click", async function() {
+        var btn = this;
+        if (rec && rec.state === "recording") { rec.stop(); return; }
+        try {
+            var stream = await navigator.mediaDevices.getDisplayMedia({
+                video: { frameRate: 30 }, audio: true, preferCurrentTab: true
+            });
+            if (stream.getAudioTracks().length === 0) {
+                alert("Activa 'Compartir audio de la pestaña' al grabar.");
+                stream.getTracks().forEach(function(t){ t.stop(); });
+                return;
+            }
+            chunks = [];
+            rec = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9,opus" });
+            rec.ondataavailable = function(e){ if (e.data.size > 0) chunks.push(e.data); };
+            rec.onstop = function() {
+                var blob = new Blob(chunks, { type: "video/webm" });
+                var a = document.createElement("a");
+                a.href = URL.createObjectURL(blob);
+                a.download = "tartan_v2.webm";
+                a.click();
+                stream.getTracks().forEach(function(t){ t.stop(); });
+                btn.innerText = "● GRABAR";
+                btn.classList.remove("rec");
+            };
+            rec.start(1000);
+            btn.innerText = "■ DETENER";
+            btn.classList.add("rec");
+        } catch (err) { alert("Error: " + err.message); }
+    });
+
+    window.addEventListener("keydown", function(e) {
+        if (e.key === "p" || e.key === "P") document.body.classList.toggle("present");
+    });
+});
+</script>
+</html>
