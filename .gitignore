@@ -7,3 +7,11 @@ __pycache__/
 server.log
 features.npz
 lib/
+
+# No subir audios ni entornos
+audios/
+*.mp3
+*.wav
+appTmaqTok/venv/
+appTmaqTok/__pycache__/
+appTmaqTok/estados/
