@@ -250,7 +250,9 @@ window.addEventListener("load", function() {
         var d = `M ${centroX} ${centroY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${destino.x} ${destino.y}`;
         path.setAttribute("d", d);
         path.setAttribute("fill", "none");
-        path.setAttribute("stroke", ["#f97316","#3b82f6","#ef4444","#22c55e","#eab308","#a855f7"][idx % 6]);
+        var nodo = network.body.data.nodes.get(idx);
+        var colorNodo = (nodo && nodo.color && nodo.color.border) ? nodo.color.border : "#fbbf24";
+        path.setAttribute("stroke", colorNodo);
         path.setAttribute("stroke-width", "3");
         path.setAttribute("stroke-linecap", "round");
         path.setAttribute("opacity", "0.75");

@@ -63,7 +63,7 @@ body, html { margin: 0; padding: 0; overflow: hidden; background-color: #0e0d0c;
     border-radius: 10px; letter-spacing: 1px; z-index: 9999; pointer-events: none;
 }
 </style>
-<div id="nowplaying">TARTÁN ACTIVO · ECOCIDIO ES DELITO</div>
+<div id="nowplaying">REPRODUCIENDO: —</div>
 </head>
 
 
@@ -106,8 +106,8 @@ body, html { margin: 0; padding: 0; overflow: hidden; background-color: #0e0d0c;
                   
 
                   // parsing and collecting nodes and edges from the python
-                  nodes = new vis.DataSet([{"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 0, "image": "http://localhost:8765/manos.png", "label": "01", "shape": "circularImage", "size": 38, "title": "01.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 1, "image": "http://localhost:8765/manos.png", "label": "02", "shape": "circularImage", "size": 38, "title": "02.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 2, "image": "http://localhost:8765/manos.png", "label": "03", "shape": "circularImage", "size": 38, "title": "03.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 3, "image": "http://localhost:8765/manos.png", "label": "04", "shape": "circularImage", "size": 38, "title": "04.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 4, "image": "http://localhost:8765/manos.png", "label": "05", "shape": "circularImage", "size": 38, "title": "05.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 5, "image": "http://localhost:8765/manos.png", "label": "06", "shape": "circularImage", "size": 38, "title": "06.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 6, "image": "http://localhost:8765/manos.png", "label": "07", "shape": "circularImage", "size": 38, "title": "07.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 7, "image": "http://localhost:8765/manos.png", "label": "08", "shape": "circularImage", "size": 38, "title": "08.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 8, "image": "http://localhost:8765/manos.png", "label": "09", "shape": "circularImage", "size": 38, "title": "09.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 9, "image": "http://localhost:8765/manos.png", "label": "10", "shape": "circularImage", "size": 38, "title": "10.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 10, "image": "http://localhost:8765/manos.png", "label": "11", "shape": "circularImage", "size": 38, "title": "11.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 11, "image": "http://localhost:8765/manos.png", "label": "12", "shape": "circularImage", "size": 38, "title": "12.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 12, "image": "http://localhost:8765/manos.png", "label": "13", "shape": "circularImage", "size": 38, "title": "13.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 13, "image": "http://localhost:8765/manos.png", "label": "14", "shape": "circularImage", "size": 38, "title": "14.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 14, "image": "http://localhost:8765/manos.png", "label": "15", "shape": "circularImage", "size": 38, "title": "15.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 15, "image": "http://localhost:8765/manos.png", "label": "16", "shape": "circularImage", "size": 38, "title": "16.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 16, "image": "http://localhost:8765/manos.png", "label": "17", "shape": "circularImage", "size": 38, "title": "17.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 17, "image": "http://localhost:8765/manos.png", "label": "18", "shape": "circularImage", "size": 38, "title": "18.mp3"}]);
-                  edges = new vis.DataSet([{"color": "#ef4444", "from": 0, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 0, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 0, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 11, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 9, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 10, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 3, "to": 4, "width": 0.7}, {"color": "#ffffff", "from": 3, "to": 5, "width": 0.7}, {"color": "#ef4444", "from": 3, "to": 15, "width": 0.7}, {"color": "#ffffff", "from": 4, "to": 5, "width": 0.7}, {"color": "#ffffff", "from": 4, "to": 8, "width": 0.7}, {"color": "#ef4444", "from": 4, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 5, "to": 8, "width": 0.7}, {"color": "#ffffff", "from": 5, "to": 15, "width": 0.7}, {"color": "#3b82f6", "from": 6, "to": 2, "width": 0.7}, {"color": "#3b82f6", "from": 6, "to": 9, "width": 0.7}, {"color": "#ffffff", "from": 6, "to": 10, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 4, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 9, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 8, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 9, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 9, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 10, "to": 9, "width": 0.7}, {"color": "#ef4444", "from": 11, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 11, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 12, "to": 5, "width": 0.7}, {"color": "#3b82f6", "from": 12, "to": 13, "width": 0.7}, {"color": "#3b82f6", "from": 12, "to": 16, "width": 0.7}, {"color": "#3b82f6", "from": 13, "to": 5, "width": 0.7}, {"color": "#ef4444", "from": 13, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 13, "to": 16, "width": 0.7}, {"color": "#ef4444", "from": 14, "to": 5, "width": 0.7}, {"color": "#ffffff", "from": 14, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 14, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 16, "to": 5, "width": 0.7}, {"color": "#3b82f6", "from": 16, "to": 15, "width": 0.7}]);
+                  nodes = new vis.DataSet([{"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 0, "image": "http://localhost:8765/manos.png", "label": "01", "shape": "circularImage", "size": 38, "title": "01.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 1, "image": "http://localhost:8765/manos.png", "label": "02", "shape": "circularImage", "size": 38, "title": "02.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 2, "image": "http://localhost:8765/manos.png", "label": "03", "shape": "circularImage", "size": 38, "title": "03.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 3, "image": "http://localhost:8765/manos.png", "label": "04", "shape": "circularImage", "size": 38, "title": "04.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 4, "image": "http://localhost:8765/manos.png", "label": "05", "shape": "circularImage", "size": 38, "title": "05.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 5, "image": "http://localhost:8765/manos.png", "label": "06", "shape": "circularImage", "size": 38, "title": "06.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 6, "image": "http://localhost:8765/manos.png", "label": "07", "shape": "circularImage", "size": 38, "title": "07.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 7, "image": "http://localhost:8765/manos.png", "label": "08", "shape": "circularImage", "size": 38, "title": "08.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 8, "image": "http://localhost:8765/manos.png", "label": "09", "shape": "circularImage", "size": 38, "title": "09.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 9, "image": "http://localhost:8765/manos.png", "label": "10", "shape": "circularImage", "size": 38, "title": "10.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 10, "image": "http://localhost:8765/manos.png", "label": "11", "shape": "circularImage", "size": 38, "title": "11.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 11, "image": "http://localhost:8765/manos.png", "label": "12", "shape": "circularImage", "size": 38, "title": "12.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 12, "image": "http://localhost:8765/manos.png", "label": "13", "shape": "circularImage", "size": 38, "title": "13.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 13, "image": "http://localhost:8765/manos.png", "label": "14", "shape": "circularImage", "size": 38, "title": "14.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 14, "image": "http://localhost:8765/manos.png", "label": "15", "shape": "circularImage", "size": 38, "title": "15.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 15, "image": "http://localhost:8765/manos.png", "label": "16", "shape": "circularImage", "size": 38, "title": "16.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 16, "image": "http://localhost:8765/manos.png", "label": "17", "shape": "circularImage", "size": 38, "title": "17.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 17, "image": "http://localhost:8765/manos.png", "label": "18", "shape": "circularImage", "size": 38, "title": "18.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 18, "image": "http://localhost:8765/manos.png", "label": "19", "shape": "circularImage", "size": 38, "title": "19.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 19, "image": "http://localhost:8765/manos.png", "label": "20", "shape": "circularImage", "size": 38, "title": "20.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 20, "image": "http://localhost:8765/manos.png", "label": "21", "shape": "circularImage", "size": 38, "title": "21.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 21, "image": "http://localhost:8765/manos.png", "label": "22", "shape": "circularImage", "size": 38, "title": "22.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 22, "image": "http://localhost:8765/manos.png", "label": "23", "shape": "circularImage", "size": 38, "title": "23.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 23, "image": "http://localhost:8765/manos.png", "label": "24", "shape": "circularImage", "size": 38, "title": "24.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 24, "image": "http://localhost:8765/manos.png", "label": "25", "shape": "circularImage", "size": 38, "title": "25.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 25, "image": "http://localhost:8765/manos.png", "label": "26", "shape": "circularImage", "size": 38, "title": "26.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 26, "image": "http://localhost:8765/manos.png", "label": "27", "shape": "circularImage", "size": 38, "title": "27.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 27, "image": "http://localhost:8765/manos.png", "label": "28", "shape": "circularImage", "size": 38, "title": "28.mp3"}, {"borderWidth": 3, "color": {"background": "#1a1a2e", "border": "#f97316"}, "font": {"color": "white"}, "id": 28, "image": "http://localhost:8765/manos.png", "label": "29", "shape": "circularImage", "size": 38, "title": "29.mp3"}]);
+                  edges = new vis.DataSet([{"color": "#ef4444", "from": 0, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 0, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 0, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 11, "width": 0.7}, {"color": "#3b82f6", "from": 1, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 9, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 10, "width": 0.7}, {"color": "#3b82f6", "from": 2, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 3, "to": 4, "width": 0.7}, {"color": "#ffffff", "from": 3, "to": 5, "width": 0.7}, {"color": "#ef4444", "from": 3, "to": 15, "width": 0.7}, {"color": "#ffffff", "from": 4, "to": 5, "width": 0.7}, {"color": "#ffffff", "from": 4, "to": 8, "width": 0.7}, {"color": "#ef4444", "from": 4, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 5, "to": 8, "width": 0.7}, {"color": "#ffffff", "from": 5, "to": 15, "width": 0.7}, {"color": "#3b82f6", "from": 6, "to": 2, "width": 0.7}, {"color": "#3b82f6", "from": 6, "to": 9, "width": 0.7}, {"color": "#ffffff", "from": 6, "to": 10, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 4, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 9, "width": 0.7}, {"color": "#ef4444", "from": 7, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 8, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 9, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 9, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 10, "to": 9, "width": 0.7}, {"color": "#ef4444", "from": 11, "to": 14, "width": 0.7}, {"color": "#ffffff", "from": 11, "to": 17, "width": 0.7}, {"color": "#ef4444", "from": 12, "to": 21, "width": 0.7}, {"color": "#ef4444", "from": 12, "to": 26, "width": 0.7}, {"color": "#ef4444", "from": 12, "to": 27, "width": 0.7}, {"color": "#3b82f6", "from": 13, "to": 5, "width": 0.7}, {"color": "#3b82f6", "from": 13, "to": 15, "width": 0.7}, {"color": "#3b82f6", "from": 13, "to": 16, "width": 0.7}, {"color": "#ef4444", "from": 14, "to": 5, "width": 0.7}, {"color": "#ffffff", "from": 14, "to": 15, "width": 0.7}, {"color": "#ef4444", "from": 14, "to": 17, "width": 0.7}, {"color": "#3b82f6", "from": 16, "to": 24, "width": 0.7}, {"color": "#3b82f6", "from": 16, "to": 25, "width": 0.7}, {"color": "#3b82f6", "from": 18, "to": 16, "width": 0.7}, {"color": "#3b82f6", "from": 18, "to": 19, "width": 0.7}, {"color": "#3b82f6", "from": 18, "to": 20, "width": 0.7}, {"color": "#3b82f6", "from": 19, "to": 15, "width": 0.7}, {"color": "#3b82f6", "from": 19, "to": 20, "width": 0.7}, {"color": "#3b82f6", "from": 20, "to": 13, "width": 0.7}, {"color": "#ef4444", "from": 21, "to": 22, "width": 0.7}, {"color": "#3b82f6", "from": 21, "to": 28, "width": 0.7}, {"color": "#3b82f6", "from": 22, "to": 12, "width": 0.7}, {"color": "#3b82f6", "from": 22, "to": 26, "width": 0.7}, {"color": "#ffffff", "from": 23, "to": 24, "width": 0.7}, {"color": "#ef4444", "from": 23, "to": 25, "width": 0.7}, {"color": "#ef4444", "from": 23, "to": 26, "width": 0.7}, {"color": "#ffffff", "from": 24, "to": 25, "width": 0.7}, {"color": "#ef4444", "from": 24, "to": 26, "width": 0.7}, {"color": "#ef4444", "from": 25, "to": 26, "width": 0.7}, {"color": "#ffffff", "from": 26, "to": 27, "width": 0.7}, {"color": "#ffffff", "from": 26, "to": 28, "width": 0.7}, {"color": "#ffffff", "from": 27, "to": 28, "width": 0.7}, {"color": "#ef4444", "from": 28, "to": 24, "width": 0.7}]);
 
                   nodeColors = {};
                   allNodes = nodes.get({ returnType: "Object" });
@@ -180,27 +180,17 @@ window.addEventListener("load", function() {
         function reproducir(idx) {
             if (window._currentAudio) window._currentAudio.pause();
             window._currentAudio = new Audio("http://localhost:8765/audio/" + idx);
-            window._currentAudio.volume = 0.0;
-        currentAudio.play().then(function(){
-            var t0 = performance.now();
-            var dur = 180;
-            function fade(now){
-                var p = Math.min((now - t0)/dur, 1);
-                currentAudio.volume = 0.72 * p;
-                if (p < 1) requestAnimationFrame(fade);
-            }
-            requestAnimationFrame(fade);
-        }).catch(function(e){ console.error("play error:", e); });
+            window._currentAudio.play().catch(function(e){ console.error("play error:", e); });
             var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
             var np = document.getElementById("nowplaying");
-            if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
+            if (np) np.innerText = "REPRODUCIENDO: " + label + ".mp3";
         }
 
         network.on("click", function(params) {
-            if (params.nodes.length > 0) if (window.__crossfadeTo) window.__crossfadeTo(params.nodes[0]); else reproducir(params.nodes[0]);
+            if (params.nodes.length > 0) reproducir(params.nodes[0]);
             else if (params.edges.length > 0) {
                 var ed = network.body.data.edges.get(params.edges[0]);
-                if (ed) if (window.__crossfadeTo) window.__crossfadeTo(ed.to); else reproducir(ed.to);
+                if (ed) reproducir(ed.to);
             }
         });
 
@@ -209,176 +199,9 @@ window.addEventListener("load", function() {
             if (now - ultimo < 250) return;
             ultimo = now;
             var ed = network.body.data.edges.get(params.edge);
-            if (ed) if (window.__crossfadeTo) window.__crossfadeTo(ed.to); else reproducir(ed.to);
+            if (ed) reproducir(ed.to);
         });
     }, 400);
 });
 </script>
-
-<script>
-(function(){
-    var audioA = null, audioB = null, usandoA = true;
-    var fadeDuration = 2500;
-
-    window.__crossfadeTo = function(idx) {
-        var nuevo = new Audio("http://localhost:8765/audio/" + idx);
-        nuevo.volume = 0;
-        nuevo.play().catch(function(e){ console.error("play error:", e); });
-
-        var anterior = usandoA ? audioA : audioB;
-        if (usandoA) { audioB = nuevo; } else { audioA = nuevo; }
-        usandoA = !usandoA;
-
-        var start = performance.now();
-        function step(now) {
-            var t = Math.min((now - start) / fadeDuration, 1);
-            nuevo.volume = t;
-            if (anterior) anterior.volume = 1 - t;
-            if (t < 1) requestAnimationFrame(step);
-            else if (anterior) { anterior.pause(); anterior.currentTime = 0; }
-        }
-        requestAnimationFrame(step);
-
-        var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
-        var np = document.getElementById("nowplaying");
-        if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
-    };
-})();
-</script>
-
-
-
-<style>
-#recbtn {
-    position: fixed; top: 18px; right: 18px; z-index: 99999;
-    background: #dc2626; color: #fff; border: 2px solid #fff;
-    font-family: monospace; font-size: 15px; font-weight: bold;
-    padding: 10px 16px; border-radius: 8px; cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.6);
-    letter-spacing: 1px;
-}
-#recbtn.rec { background: #16a34a; }
-#rechint {
-    position: fixed; top: 62px; right: 18px; z-index: 99999;
-    color: #fbbf24; font-family: monospace; font-size: 12px;
-    background: rgba(0,0,0,0.6); padding: 4px 8px; border-radius: 6px;
-    pointer-events: none;
-}
-</style>
-<button id="recbtn">● GRABAR VIDEO</button>
-<div id="rechint">Elige "Esta pestaña" + activar audio</div>
-<script>
-let rec = null, chunks = [];
-document.getElementById("recbtn").addEventListener("click", async function() {
-    const btn = this;
-    if (rec && rec.state === "recording") {
-        rec.stop();
-        return;
-    }
-    try {
-        // Captura la pestaña actual CON audio de pestaña
-        const stream = await navigator.mediaDevices.getDisplayMedia({
-            video: { frameRate: 30 },
-            audio: true,
-            preferCurrentTab: true,
-            systemAudio: "include"
-        });
-
-        // Verificar si hay pista de audio
-        const hasAudio = stream.getAudioTracks().length > 0;
-        if (!hasAudio) {
-            alert("No se activó el audio de la pestaña. Vuelve a intentar y marca 'Compartir audio de la pestaña'.");
-            stream.getTracks().forEach(t => t.stop());
-            return;
-        }
-
-        chunks = [];
-        rec = new MediaRecorder(stream, { mimeType: "video/webm;codecs=vp9,opus" });
-
-        rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-        rec.onstop = () => {
-            const blob = new Blob(chunks, { type: "video/webm" });
-            const a = document.createElement("a");
-            a.href = URL.createObjectURL(blob);
-            a.download = "tartan_activo_remix.webm";
-            a.click();
-            stream.getTracks().forEach(t => t.stop());
-            btn.innerText = "● GRABAR VIDEO";
-            btn.classList.remove("rec");
-            document.getElementById("rechint").style.display = "block";
-        };
-
-        rec.start(1000);
-        btn.innerText = "■ DETENER";
-        btn.classList.add("rec");
-        document.getElementById("rechint").style.display = "none";
-    } catch (err) {
-        alert("Error al grabar: " + err.message);
-    }
-});
-</script>
-
-<!-- AUDIO_START -->
-<script>
-window.addEventListener("load", function() {
-    if (typeof network === "undefined") return;
-
-    var currentAudio = null;
-    var currentIdx = null;
-
-    function playNode(idx) {
-        if (idx === currentIdx && currentAudio && !currentAudio.paused) {
-            return; // ya está sonando ese mismo
-        }
-        // Detener inmediatamente el anterior
-        if (currentAudio) {
-            try {
-                currentAudio.pause();
-                currentAudio.currentTime = 0;
-            } catch(e){}
-            currentAudio = null;
-        }
-
-        currentIdx = idx;
-        var label = (idx + 1 < 10 ? "0" : "") + (idx + 1);
-        var np = document.getElementById("nowplaying");
-        if (np) np.innerText = "TARTÁN ACTIVO · ECOCIDIO ES DELITO · " + label;
-
-        currentAudio = new Audio("http://localhost:8765/audio/" + idx);
-        currentAudio.volume = 0.72;
-        currentAudio.volume = 0.0;
-        currentAudio.play().then(function(){
-            var t0 = performance.now();
-            var dur = 180;
-            function fade(now){
-                var p = Math.min((now - t0)/dur, 1);
-                currentAudio.volume = 0.72 * p;
-                if (p < 1) requestAnimationFrame(fade);
-            }
-            requestAnimationFrame(fade);
-        }).catch(function(e){
-            console.error("play error:", e);
-        });
-    }
-
-    // Clic en nodo: instantáneo
-    network.on("click", function(params) {
-        if (params.nodes.length > 0) {
-            playNode(params.nodes[0]);
-        }
-    });
-
-    // Clic en arista: instantáneo
-    network.on("selectEdge", function(params) {
-        if (params.edges.length > 0) {
-            var ed = network.body.data.edges.get(params.edges[0]);
-            if (ed) playNode(ed.to);
-        }
-    });
-
-    // Desactivar hoverEdge para que no se dispare solo al mover el mouse
-    network.on("hoverEdge", function() {});
-});
-</script>
-<!-- AUDIO_END -->
 </html>
