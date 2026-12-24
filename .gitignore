@@ -15,3 +15,9 @@ audios/
 appTmaqTok/venv/
 appTmaqTok/__pycache__/
 appTmaqTok/estados/
+
+# Archivos locales que no quiero en GitHub
+Trama Justa_ Chile en Equilibrio.png
+latramajusta.png
+apuntes.txt
+appTmaqTok/tmaqtsintext.txt
